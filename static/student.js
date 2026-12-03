@@ -63,7 +63,7 @@ function renderPublishedList() {
     .map((p) => {
       const sess = p.session;
       let statusBadge = `<span class="status-pill in_progress" style="background:#f1f5f9;color:#334155;">Not Started (03:05:00)</span>`;
-      let btnLabel = "Open & Start Test";
+      let btnLabel = "Start Test";
 
       if (sess) {
         if (sess.status === "submitted") {
@@ -421,11 +421,20 @@ async function syncActiveSession() {
     const res = await apiJson(
       `/api/student/session?paper_id=${encodeURIComponent(stuState.activePaper.paper_id)}&student_id=${encodeURIComponent(stuState.studentId)}`
     );
-    if (!res.is_published) {
-      showToast("Teacher has unpublished this paper.");
+    if (!res.is_published || !res.session) {
+      showToast(
+        !res.is_published
+          ? "Teacher has unpublished this paper."
+          : "Test reset — click Start Test when ready."
+      );
+      clearInterval(stuState.tickTimer);
+      stuState.deadlineMs = null;
       stuState.activePaper = null;
       stuState.session = null;
+      stuState.suppressStrikes = true;
+      await exitExamFullscreen();
       document.getElementById("exam-area").classList.add("hidden");
+      setTimeout(() => { stuState.suppressStrikes = false; }, 300);
       await loadPublishedPapers();
       return;
     }

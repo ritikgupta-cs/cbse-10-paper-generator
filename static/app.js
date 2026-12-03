@@ -465,7 +465,7 @@ async function togglePublishActivePaper() {
     state.activePaper.is_published = Boolean(res.publish.is_published);
     state.papers = res.papers;
     updatePublishControls(state.activePaper);
-    renderSavedList();
+    await refreshSessionsAndPapers();
     showToast(
       nextState
         ? "Paper PUBLISHED! Now visible on the Student Portal (/student)."

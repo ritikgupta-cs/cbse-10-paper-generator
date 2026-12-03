@@ -119,7 +119,13 @@ class ExamManager:
     def set_publish(self, paper_id: str, publish: bool) -> dict[str, Any]:
         state = self._load_state()
         now_str = datetime.now().strftime("%d %b %Y, %I:%M %p")
+        was_published = bool(state["published"].get(paper_id, {}).get("is_published", False))
         if publish:
+            if not was_published:
+                # Fresh publish / re-publish starts clean: students see "Start Test" and timer stays stopped until opened
+                state["sessions"] = {
+                    k: v for k, v in state["sessions"].items() if v.get("paper_id") != paper_id
+                }
             state["published"][paper_id] = {
                 "paper_id": paper_id,
                 "is_published": True,
@@ -129,6 +135,10 @@ class ExamManager:
             if paper_id in state["published"]:
                 state["published"][paper_id]["is_published"] = False
                 state["published"][paper_id]["unpublished_at"] = now_str
+            # Clear active/old sessions for this paper so re-publishing later is a fresh attempt
+            state["sessions"] = {
+                k: v for k, v in state["sessions"].items() if v.get("paper_id") != paper_id
+            }
         self._save_state(state)
         return state["published"].get(paper_id, {"paper_id": paper_id, "is_published": False})
 

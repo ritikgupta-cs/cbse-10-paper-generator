@@ -146,10 +146,11 @@ class TestCBSEPaperGenerator(unittest.TestCase):
         stu_list = self._get_json(self.anon, "/api/student/papers?student_id=STU-10")
         self.assertEqual(len(stu_list["papers"]), 0)
 
-        # Publish -> visible
+        # Publish -> visible, NO session yet (timer NOT started before student opens test)
         self._post(self.admin, "/api/admin/publish", {"paper_id": pid, "publish": True})
         stu_list = self._get_json(self.anon, "/api/student/papers?student_id=STU-10")
         self.assertEqual(len(stu_list["papers"]), 1)
+        self.assertIsNone(stu_list["papers"][0]["session"])
 
         # Student opens -> 3h 5m (11100s) starts, no answers or sources leaked
         opened = self._post(self.anon, "/api/student/open", {
@@ -203,6 +204,14 @@ class TestCBSEPaperGenerator(unittest.TestCase):
                 "filename": "locked.pdf", "file_b64": pdf_b64
             })
         self.assertEqual(ctx.exception.code, 400)
+
+        # Teacher unpublishes and re-publishes -> old session cleared, student sees Start Test (session is None, timer NOT started)
+        self._post(self.admin, "/api/admin/publish", {"paper_id": pid, "publish": False})
+        self.assertEqual(len(self._get_json(self.anon, "/api/student/papers?student_id=STU-10")["papers"]), 0)
+        self._post(self.admin, "/api/admin/publish", {"paper_id": pid, "publish": True})
+        repub_list = self._get_json(self.anon, "/api/student/papers?student_id=STU-10")["papers"]
+        self.assertEqual(len(repub_list), 1)
+        self.assertIsNone(repub_list[0]["session"])
 
     def test_04_strikes_and_pdf_submission(self) -> None:
         self._login_admin()

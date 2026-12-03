@@ -293,13 +293,17 @@ class AppHandler(BaseHTTPRequestHandler):
             qs = parse_qs(parsed.query)
             paper_id = (qs.get("paper_id") or [""])[0]
             student_id = (qs.get("student_id") or ["STU-01"])[0]
+            is_pub = EXAM_MANAGER.is_published(paper_id)
             sess = EXAM_MANAGER.get_session_status(paper_id, student_id)
-            if not sess:
-                self._send_json({"error": "Session not started"}, HTTPStatus.NOT_FOUND)
+            if not is_pub or not sess:
+                self._send_json({
+                    "session": None,
+                    "is_published": is_pub,
+                })
                 return
             self._send_json({
                 "session": sess,
-                "is_published": EXAM_MANAGER.is_published(paper_id),
+                "is_published": True,
             })
             return
 
