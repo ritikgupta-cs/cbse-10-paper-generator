@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
   private var isPickingFile = false
   private var webViewRef: WebView? = null
   private var connectedUrlState = mutableStateOf<String?>(null)
+  private var activeRoleState = mutableStateOf("student")
 
   private val fileChooserLauncher =
     registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -64,6 +65,7 @@ class MainActivity : ComponentActivity() {
 
     val prefs = getSharedPreferences("cbse_exam_prefs", Context.MODE_PRIVATE)
     connectedUrlState.value = prefs.getString("server_url", null)
+    activeRoleState.value = prefs.getString("server_role", "student") ?: "student"
 
     onBackPressedDispatcher.addCallback(
       this,
@@ -71,16 +73,22 @@ class MainActivity : ComponentActivity() {
         override fun handleOnBackPressed() {
           val wv = webViewRef
           if (wv != null && connectedUrlState.value != null) {
-            wv.evaluateJavascript(
-              "(function(){ if(window.onAndroidBackPressed){ return window.onAndroidBackPressed(); } return 'allow'; })()"
-            ) { res ->
-              if (res?.contains("stay") == true) {
-                // Proctoring keeps student inside active exam and logs strike +1
-              } else if (wv.canGoBack()) {
-                wv.goBack()
-              } else {
-                finish()
+            if (activeRoleState.value == "student") {
+              wv.evaluateJavascript(
+                "(function(){ if(window.onAndroidBackPressed){ return window.onAndroidBackPressed(); } return 'allow'; })()"
+              ) { res ->
+                if (res?.contains("stay") == true) {
+                  // Proctoring keeps student inside active exam and logs strike +1
+                } else if (wv.canGoBack()) {
+                  wv.goBack()
+                } else {
+                  finish()
+                }
               }
+            } else if (wv.canGoBack()) {
+              wv.goBack()
+            } else {
+              finish()
             }
           } else {
             finish()
@@ -92,6 +100,7 @@ class MainActivity : ComponentActivity() {
     setContent {
       CBSE10StudentTheme {
         val activeUrl = connectedUrlState.value
+        val activeRole = activeRoleState.value
         Surface(
           modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
           color = MaterialTheme.colorScheme.background,
@@ -99,19 +108,31 @@ class MainActivity : ComponentActivity() {
           if (activeUrl == null) {
             ConnectServerScreen(
               initialUrl = prefs.getString("last_input", "") ?: "",
-              onConnect = { normalizedUrl ->
-                prefs.edit().putString("server_url", normalizedUrl).putString("last_input", normalizedUrl).apply()
-                connectedUrlState.value = normalizedUrl
-                enterImmersiveMode()
+              onConnect = { baseUrl, role ->
+                val targetUrl = if (role == "admin") "$baseUrl/admin" else "$baseUrl/student"
+                prefs.edit()
+                  .putString("server_url", targetUrl)
+                  .putString("last_input", baseUrl)
+                  .putString("server_role", role)
+                  .apply()
+                activeRoleState.value = role
+                connectedUrlState.value = targetUrl
+                if (role == "student") {
+                  enterImmersiveMode()
+                } else {
+                  exitImmersiveMode()
+                }
               },
             )
           } else {
-            StudentExamWebView(
-              examUrl = activeUrl,
+            PortalWebView(
+              portalUrl = activeUrl,
+              role = activeRole,
               onChangeServer = {
                 prefs.edit().remove("server_url").apply()
                 webViewRef = null
                 connectedUrlState.value = null
+                exitImmersiveMode()
               },
             )
           }
@@ -122,7 +143,12 @@ class MainActivity : ComponentActivity() {
 
   override fun onStop() {
     super.onStop()
-    if (!isPickingFile && !isChangingConfigurations && connectedUrlState.value != null) {
+    if (
+      activeRoleState.value == "student" &&
+        !isPickingFile &&
+        !isChangingConfigurations &&
+        connectedUrlState.value != null
+    ) {
       webViewRef?.evaluateJavascript(
         "if(window.recordAndroidProctoringStrike){ window.recordAndroidProctoringStrike('App Minimized / Switched on Android'); }",
         null,
@@ -136,8 +162,13 @@ class MainActivity : ComponentActivity() {
     controller.hide(WindowInsetsCompat.Type.systemBars())
   }
 
+  private fun exitImmersiveMode() {
+    val controller = WindowCompat.getInsetsController(window, window.decorView)
+    controller.show(WindowInsetsCompat.Type.systemBars())
+  }
+
   @Composable
-  private fun ConnectServerScreen(initialUrl: String, onConnect: (String) -> Unit) {
+  private fun ConnectServerScreen(initialUrl: String, onConnect: (String, String) -> Unit) {
     var inputUrl by remember { mutableStateOf(initialUrl) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
@@ -147,13 +178,13 @@ class MainActivity : ComponentActivity() {
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       Text(
-        text = "CBSE Class 10 Student Exam",
+        text = "CBSE Class 10 Exam Portal",
         fontSize = 22.sp,
         fontWeight = FontWeight.Bold,
       )
       Spacer(modifier = Modifier.height(8.dp))
       Text(
-        text = "Paste the Exam Server link shared by your Teacher (works over Internet or Wi-Fi).",
+        text = "Paste your Server link below, then open Student Exam Mode or Teacher Admin Panel (PIN protected).",
         fontSize = 14.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
@@ -164,8 +195,8 @@ class MainActivity : ComponentActivity() {
           inputUrl = it
           errorMsg = null
         },
-        label = { Text("Teacher Server URL") },
-        placeholder = { Text("https://xxxx.trycloudflare.com/student") },
+        label = { Text("Server Link (Remote or Wi-Fi)") },
+        placeholder = { Text("https://xxxx.trycloudflare.com") },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
       )
@@ -176,23 +207,37 @@ class MainActivity : ComponentActivity() {
       Spacer(modifier = Modifier.height(16.dp))
       Button(
         onClick = {
-          val normalized = normalizeStudentUrl(inputUrl)
-          if (normalized == null) {
-            errorMsg = "Please enter a valid http:// or https:// link from your Teacher."
+          val base = extractBaseUrl(inputUrl)
+          if (base == null) {
+            errorMsg = "Please enter a valid http:// or https:// server link."
           } else {
-            onConnect(normalized)
+            onConnect(base, "student")
           }
         },
         modifier = Modifier.fillMaxWidth().height(50.dp),
       ) {
-        Text("Open Exam Portal", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text("Open Student Exam Portal", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+      }
+      Spacer(modifier = Modifier.height(10.dp))
+      OutlinedButton(
+        onClick = {
+          val base = extractBaseUrl(inputUrl)
+          if (base == null) {
+            errorMsg = "Please enter a valid http:// or https:// server link."
+          } else {
+            onConnect(base, "admin")
+          }
+        },
+        modifier = Modifier.fillMaxWidth().height(48.dp),
+      ) {
+        Text("Teacher / Admin Access (PIN)", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
       }
     }
   }
 
   @SuppressLint("SetJavaScriptEnabled")
   @Composable
-  private fun StudentExamWebView(examUrl: String, onChangeServer: () -> Unit) {
+  private fun PortalWebView(portalUrl: String, role: String, onChangeServer: () -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
       Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp),
@@ -200,7 +245,7 @@ class MainActivity : ComponentActivity() {
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Text(
-          text = "CBSE 10 Exam Mode",
+          text = if (role == "admin") "Teacher / Admin Mode" else "CBSE 10 Student Mode",
           fontSize = 12.sp,
           fontWeight = FontWeight.SemiBold,
         )
@@ -211,7 +256,7 @@ class MainActivity : ComponentActivity() {
           TextButton(
             onClick = {
               val wv = webViewRef
-              if (wv != null) {
+              if (role == "student" && wv != null) {
                 wv.evaluateJavascript(
                   "(function(){ return (window.isExamCurrentlyActive && window.isExamCurrentlyActive()) ? 'active' : 'idle'; })()"
                 ) { res ->
@@ -224,7 +269,7 @@ class MainActivity : ComponentActivity() {
               }
             }
           ) {
-            Text("Change Link", fontSize = 12.sp)
+            Text("Switch Mode / Link", fontSize = 12.sp)
           }
         }
       }
@@ -244,11 +289,24 @@ class MainActivity : ComponentActivity() {
             settings.loadWithOverviewMode = true
             settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
 
+            setDownloadListener { url, _, _, _, _ ->
+              try {
+                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+              } catch (_: Exception) {}
+            }
+
             webViewClient = object : WebViewClient() {
               override fun shouldOverrideUrlLoading(
                 view: WebView?,
                 request: WebResourceRequest?,
               ): Boolean {
+                val target = request?.url?.toString() ?: return false
+                if (target.contains("/submissions/") || target.contains("/download/")) {
+                  try {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target)))
+                    return true
+                  } catch (_: Exception) {}
+                }
                 return false
               }
             }
@@ -279,22 +337,22 @@ class MainActivity : ComponentActivity() {
             }
 
             webViewRef = this
-            loadUrl(examUrl)
+            loadUrl(portalUrl)
           }
         },
       )
     }
   }
 
-  private fun normalizeStudentUrl(raw: String): String? {
+  private fun extractBaseUrl(raw: String): String? {
     var s = raw.trim()
     if (s.isEmpty()) return null
     if (!s.startsWith("http://", ignoreCase = true) && !s.startsWith("https://", ignoreCase = true)) {
       s = "https://$s"
     }
     val parsed = Uri.parse(s)
-    if (parsed.host.isNullOrBlank()) return null
-    val cleanBase = s.trimEnd('/')
-    return if (cleanBase.endsWith("/student")) cleanBase else "$cleanBase/student"
+    val scheme = parsed.scheme ?: return null
+    val authority = parsed.encodedAuthority ?: return null
+    return "$scheme://$authority"
   }
 }
