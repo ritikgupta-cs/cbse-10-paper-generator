@@ -622,6 +622,8 @@ async function init() {
       showToast(
         res.share_info.remote_student_url
           ? `Live Free Remote Link Ready: ${res.share_info.remote_student_url}`
+          : res.tunnel?.error
+          ? `Tunnel error: ${res.tunnel.error}`
           : "Remote internet tunnel stopped."
       );
     } catch (err) {

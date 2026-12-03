@@ -107,3 +107,6 @@ class FreeTunnelManager:
             if m:
                 with self._lock:
                     self._public_url = m.group(0)
+            elif "429" in line or "failed" in line.lower() or "error" in line.lower():
+                with self._lock:
+                    self._error = line.strip()[:180]
