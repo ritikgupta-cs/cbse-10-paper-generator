@@ -1,0 +1,82 @@
+{
+  "session": "2025-26 / 2026-27 (Latest Rationalized CBSE Pattern)",
+  "subjects": {
+    "math": {
+      "code": "041",
+      "name": "Mathematics (Standard)",
+      "max_marks": 80,
+      "duration": "3 Hours",
+      "total_questions": 38,
+      "reference_books": [
+        "NCERT Class 10 Mathematics (Rationalized)",
+        "NCERT Exemplar Problems – Class X Mathematics",
+        "RD Sharma – Mathematics for Class 10",
+        "RS Aggarwal – Secondary School Mathematics for Class 10",
+        "Oswaal CBSE Question Bank & Sample Papers (Math Standard)",
+        "Educart CBSE Class 10 Question Bank (Math Standard)",
+        "CBSE Official Sample Question Papers & PYQs (2023–2026)"
+      ],
+      "units": [
+        {"unit": "I", "name": "Number Systems", "marks": 6, "chapters": ["Real Numbers"]},
+        {"unit": "II", "name": "Algebra", "marks": 20, "chapters": ["Polynomials", "Pair of Linear Equations in Two Variables", "Quadratic Equations", "Arithmetic Progressions"]},
+        {"unit": "III", "name": "Coordinate Geometry", "marks": 6, "chapters": ["Coordinate Geometry"]},
+        {"unit": "IV", "name": "Geometry", "marks": 15, "chapters": ["Triangles", "Circles"]},
+        {"unit": "V", "name": "Trigonometry", "marks": 12, "chapters": ["Introduction to Trigonometry", "Some Applications of Trigonometry"]},
+        {"unit": "VI", "name": "Mensuration", "marks": 10, "chapters": ["Areas Related to Circles", "Surface Areas and Volumes"]},
+        {"unit": "VII", "name": "Statistics & Probability", "marks": 11, "chapters": ["Statistics", "Probability"]}
+      ],
+      "excluded_deleted_topics": [
+        "Euclid's Division Lemma & Decimal expansions (Real Numbers)",
+        "Division Algorithm for Polynomials",
+        "Cross-Multiplication Method (Linear Equations)",
+        "Constructions (Entire Chapter Deleted)",
+        "Area of a Triangle (Coordinate Geometry)",
+        "Trigonometric Ratios of Complementary Angles",
+        "Frustum of a Cone (Surface Areas and Volumes)",
+        "Cumulative Frequency Graph / Ogive (Statistics)"
+      ],
+      "pattern": [
+        {"section": "Section A", "type": "18 MCQs + 2 Assertion-Reason", "questions": "Q1–Q20", "marks_each": 1, "total_marks": 20, "internal_choices": 0},
+        {"section": "Section B", "type": "Very Short Answer (VSA)", "questions": "Q21–Q25", "marks_each": 2, "total_marks": 10, "internal_choices": 2},
+        {"section": "Section C", "type": "Short Answer (SA)", "questions": "Q26–Q31", "marks_each": 3, "total_marks": 18, "internal_choices": 2},
+        {"section": "Section D", "type": "Long Answer (LA)", "questions": "Q32–Q35", "marks_each": 5, "total_marks": 20, "internal_choices": 2},
+        {"section": "Section E", "type": "Case Study-Based (1+1+2)", "questions": "Q36–Q38", "marks_each": 4, "total_marks": 12, "internal_choices": 3}
+      ]
+    },
+    "science": {
+      "code": "086",
+      "name": "Science",
+      "max_marks": 80,
+      "duration": "3 Hours",
+      "total_questions": 39,
+      "reference_books": [
+        "NCERT Class 10 Science (Rationalized)",
+        "NCERT Exemplar Problems – Class X Science",
+        "Lakhmir Singh & Manjit Kaur – Science for Class 10 (Physics, Chemistry, Biology)",
+        "Xam Idea – Complete Course Science Class 10",
+        "Oswaal CBSE Question Bank & Sample Papers (Science)",
+        "Educart CBSE Class 10 Question Bank (Science)",
+        "CBSE Official Sample Question Papers & PYQs (2023–2026)"
+      ],
+      "units": [
+        {"unit": "I", "name": "Chemical Substances – Nature and Behaviour", "marks": 25, "chapters": ["Chemical Reactions and Equations", "Acids, Bases and Salts", "Metals and Non-metals", "Carbon and its Compounds"]},
+        {"unit": "II", "name": "World of Living", "marks": 25, "chapters": ["Life Processes", "Control and Coordination", "How do Organisms Reproduce?", "Heredity"]},
+        {"unit": "III", "name": "Natural Phenomena", "marks": 12, "chapters": ["Light – Reflection and Refraction", "The Human Eye and the Colourful World"]},
+        {"unit": "IV", "name": "Effects of Current", "marks": 13, "chapters": ["Electricity", "Magnetic Effects of Electric Current"]},
+        {"unit": "V", "name": "Natural Resources", "marks": 5, "chapters": ["Our Environment"]}
+      ],
+      "excluded_deleted_topics": [
+        "Periodic Classification of Elements (Entire Chapter Deleted)",
+        "Sources of Energy (Entire Chapter Deleted)",
+        "Sustainable Management of Natural Resources (Deleted from Board Exam)",
+        "Evolution, Speciation, Human Evolution (Heredity)",
+        "Electric Motor, Electromagnetic Induction, Electric Generator (Magnetic Effects)"
+      ],
+      "pattern": [
+        {"section": "Section A – Biology", "type": "7 MCQs, 2 A-R, 3 VSA (2M), 2 SA (3M), 1 Case (4M), 1 LA (5M)", "questions": "Q1–Q16", "marks_each": "1–5", "total_marks": 30, "internal_choices": 4},
+        {"section": "Section B – Chemistry", "type": "7 MCQs, 1 A-R, 1 VSA (2M), 2 SA (3M), 1 Case (4M), 1 LA (5M)", "questions": "Q17–Q29", "marks_each": "1–5", "total_marks": 25, "internal_choices": 4},
+        {"section": "Section C – Physics", "type": "2 MCQs, 1 A-R, 2 VSA (2M), 3 SA (3M), 1 Case (4M), 1 LA (5M)", "questions": "Q30–Q39", "marks_each": "1–5", "total_marks": 25, "internal_choices": 4}
+      ]
+    }
+  }
+}

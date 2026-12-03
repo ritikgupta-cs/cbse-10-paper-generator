@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Login &ndash; CBSE Class 10 Paper Generator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .login-card h1 { margin: 10px 0 6px; font-size: 20px; }
+    .login-card p { margin: 0 0 18px; font-size: 13.5px; color: #475569; }
+    .login-card label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .login-card input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .login-err {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .login-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <span class="code-pill math-pill">Teacher / Admin Only</span>
+      <h1>CBSE Class 10 Control Center</h1>
+      <p>Enter your Teacher PIN to access paper generation, answer keys, and student monitoring. Students cannot access this area.</p>
+      <div id="login-err" class="login-err hidden"></div>
+      <form id="login-form">
+        <label for="inp-pin">Teacher Access PIN</label>
+        <input id="inp-pin" type="password" placeholder="Default: 2026" autocomplete="current-password" required autofocus />
+        <button id="btn-login" class="btn btn-primary" style="width:100%;padding:12px;" type="submit">
+          Unlock Teacher Panel
+        </button>
+      </form>
+      <div class="login-foot">
+        <span>Default PIN: <code>2026</code></span>
+        <a href="/student" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Go to Student Portal &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("login-err");
+      errEl.classList.add("hidden");
+      const pin = document.getElementById("inp-pin").value;
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Invalid PIN");
+        window.location.reload();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split-Screen Live Demo &ndash; Admin &amp; Student Interfaces</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
+    .demo-bar {
+      padding: 10px 18px;
+      background: #020617;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .demo-bar strong { font-size: 14px; }
+    .demo-links { display: flex; gap: 8px; }
+    .demo-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      background: #1e293b;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .demo-links a:hover { background: #334155; }
+    .split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #334155;
+      min-height: 0;
+    }
+    .pane { display: flex; flex-direction: column; min-height: 0; background: #f1f5f9; }
+    .pane-label {
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pane-label.admin { background: #1e3a8a; color: #eff6ff; }
+    .pane-label.student { background: #065f46; color: #ecfdf5; }
+    iframe { flex: 1; width: 100%; border: none; background: #fff; }
+    @media (max-width: 1000px) {
+      .split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div>
+      <strong>CBSE Class 10 Dual-Screen Live Demo</strong> &mdash;
+      Left: Teacher/Admin publishes paper &amp; resets timer | Right: Student sees published paper, 03:05:00 timer &amp; uploads PDF
+    </div>
+    <div class="demo-links">
+      <a href="/admin" target="_blank" rel="noopener">Admin Full Screen (/admin)</a>
+      <a href="/student" target="_blank" rel="noopener">Student Full Screen (/student)</a>
+    </div>
+  </div>
+  <div class="split">
+    <div class="pane">
+      <div class="pane-label admin">
+        <span>Screen 1: Teacher / Admin Panel</span>
+        <span>/admin</span>
+      </div>
+      <iframe src="/admin" title="Teacher Admin Panel" allow="fullscreen"></iframe>
+    </div>
+    <div class="pane">
+      <div class="pane-label student">
+        <span>Screen 2: Student Exam Portal</span>
+        <span>/student</span>
+      </div>
+      <iframe src="/student" title="Student Exam Portal" allow="fullscreen"></iframe>
+    </div>
+  </div>
+</body>
+</html>

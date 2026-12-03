@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher / Admin Panel – CBSE Class 10 Paper Generator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-badge">ADMIN</div>
+      <div>
+        <h1>Teacher / Admin Panel &ndash; CBSE Class 10</h1>
+        <p>Generate Unique Papers &bull; Publish to Student Portal &bull; Reset Timers &amp; Review Answer PDFs</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-accent" href="/demo" target="_blank" rel="noopener">Split-Screen Demo</a>
+      <a class="btn btn-ghost" href="/student" target="_blank" rel="noopener">Open Student Portal</a>
+      <button id="btn-syllabus" class="btn btn-ghost" type="button">Syllabus &amp; Books</button>
+      <button id="btn-open-folder" class="btn btn-ghost" type="button">Saved Folder</button>
+      <button id="btn-logout" class="btn btn-ghost" type="button">Lock / Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Share Student Link & Teacher Security Strip -->
+    <section class="share-panel no-print">
+      <div class="share-left">
+        <span class="mini-pill pub">Teacher PIN Protected</span>
+        <div>
+          <strong style="font-size:14.5px;">Remote Access &amp; Student APK Sharing (100% Free)</strong>
+          <div style="font-size:12.5px;color:#475569;margin-top:2px;">
+            Same Wi-Fi Link: <code id="lan-student-url">loading...</code>
+          </div>
+          <div id="remote-url-row" class="hidden" style="font-size:12.5px;color:#065f46;margin-top:4px;">
+            <strong>Live Internet URL (Anywhere):</strong>
+            Student/APK: <code id="remote-student-url"></code> &bull;
+            Teacher Phone: <code id="remote-admin-url"></code>
+          </div>
+        </div>
+      </div>
+      <div class="share-actions">
+        <button id="btn-tunnel-toggle" class="btn btn-accent" type="button">Start Free Remote Internet Link</button>
+        <button id="btn-copy-student-link" class="btn btn-primary" type="button">Copy Student Link</button>
+        <a id="btn-download-apk" class="btn btn-ghost hidden" href="/download/cbse-student-exam.apk" download>Download Student APK</a>
+        <button id="btn-change-pin" class="btn btn-ghost" type="button">Change PIN (<span id="pin-display">2026</span>)</button>
+      </div>
+    </section>
+
+    <!-- Primary Two-Button Generator Hero -->
+    <section class="generator-grid no-print">
+      <article class="subject-card math-card">
+        <div class="card-head">
+          <div>
+            <span class="code-pill math-pill">Code 041</span>
+            <h2>Mathematics (Standard)</h2>
+            <p class="pattern-meta">38 Questions &bull; 80 Marks &bull; 3 Hours &bull; Sections A&ndash;E</p>
+          </div>
+          <div class="stat-ring">
+            <strong id="math-unused">&ndash;</strong>
+            <span>Unused Qs</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div><span class="label">Bank Size</span><strong id="math-total">&ndash;</strong></div>
+          <div><span class="label">Papers Saved</span><strong id="math-count">&ndash;</strong></div>
+          <div><span class="label">Fresh Papers Left</span><strong id="math-left">&ndash;</strong></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-gen-math" class="btn btn-primary btn-math" type="button">
+            Generate New Math (Standard) Paper
+          </button>
+          <button class="btn btn-subtle" type="button" data-reset="math" title="Reset used Math question history">
+            Reset Pool
+          </button>
+        </div>
+      </article>
+
+      <article class="subject-card sci-card">
+        <div class="card-head">
+          <div>
+            <span class="code-pill sci-pill">Code 086</span>
+            <h2>Science</h2>
+            <p class="pattern-meta">39 Questions &bull; 80 Marks &bull; 3 Hours &bull; Bio (30) / Chem (25) / Phys (25)</p>
+          </div>
+          <div class="stat-ring">
+            <strong id="sci-unused">&ndash;</strong>
+            <span>Unused Qs</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div><span class="label">Bank Size</span><strong id="sci-total">&ndash;</strong></div>
+          <div><span class="label">Papers Saved</span><strong id="sci-count">&ndash;</strong></div>
+          <div><span class="label">Fresh Papers Left</span><strong id="sci-left">&ndash;</strong></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-gen-science" class="btn btn-primary btn-sci" type="button">
+            Generate New Science Paper
+          </button>
+          <button class="btn btn-subtle" type="button" data-reset="science" title="Reset used Science question history">
+            Reset Pool
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <div id="toast" class="toast hidden no-print" role="status"></div>
+
+    <!-- Live Student Sessions & Submissions Monitor -->
+    <section class="monitor-panel no-print">
+      <div class="monitor-head">
+        <div>
+          <h3>Student Exam Monitor &amp; Answer Sheet Submissions</h3>
+          <p>Live tracking of published tests, 3h 05m student timers, teacher timer resets, and uploaded PDFs</p>
+        </div>
+        <button id="btn-refresh-sessions" class="btn btn-ghost" type="button">Refresh Live Status</button>
+      </div>
+      <div id="sessions-container" class="sessions-table-wrap">
+        <p class="empty-hint">No student has opened a published paper yet.</p>
+      </div>
+    </section>
+
+    <!-- Workspace: Saved Papers List + Active Paper Viewer -->
+    <section class="workspace">
+      <aside class="sidebar no-print">
+        <div class="sidebar-header">
+          <h3>Saved Papers</h3>
+          <div class="filter-pills">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="math" type="button">Math</button>
+            <button class="filter-btn" data-filter="science" type="button">Science</button>
+          </div>
+        </div>
+        <div id="saved-list" class="saved-list">
+          <p class="empty-hint">Click either button above to generate &amp; save your first full-length CBSE paper.</p>
+        </div>
+        <div class="saved-path-box">
+          <span>Local Save Folder:</span>
+          <code id="saved-dir-path">saved_papers/</code>
+        </div>
+      </aside>
+
+      <section class="viewer-pane">
+        <div id="viewer-toolbar" class="viewer-toolbar hidden no-print">
+          <div class="viewer-status">
+            <span id="active-file-badge" class="file-badge">Saved Locally</span>
+            <span id="publish-state-badge" class="pub-badge draft">Not Published</span>
+            <span id="recycle-warning" class="warn-badge hidden"></span>
+          </div>
+          <div class="viewer-btns">
+            <button id="btn-publish-toggle" class="btn btn-publish" type="button">Publish to Students</button>
+            <button id="btn-reset-paper-timer" class="btn btn-warn" type="button">Reset Student Timer (3h 05m)</button>
+            <button id="btn-toggle-answers" class="btn btn-ghost" type="button">Show Answer Key &amp; Solutions</button>
+            <button id="btn-toggle-sources" class="btn btn-ghost" type="button">Hide Book Tags</button>
+            <a id="btn-open-html" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Open Saved HTML</a>
+            <button id="btn-print" class="btn btn-primary" type="button">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div id="paper-container" class="paper-container">
+          <div class="welcome-empty">
+            <h2>Admin Control Center Ready</h2>
+            <p>
+              Pre-loaded with <strong>483 curated CBSE Class 10 questions</strong> from <strong>NCERT</strong>, <strong>NCERT Exemplar</strong>,
+              <strong>RD Sharma</strong>, <strong>RS Aggarwal</strong>, <strong>Lakhmir Singh &amp; Manjit Kaur</strong>,
+              <strong>Oswaal</strong>, <strong>Educart</strong>, and <strong>CBSE PYQs</strong>.
+            </p>
+            <ul>
+              <li>Click <strong>Generate New Math (Standard) Paper</strong> or <strong>Generate New Science Paper</strong>.</li>
+              <li>Click <strong>Publish to Students</strong> on any paper so it becomes visible on the separate <strong>Student Portal</strong> (<code>/student</code>).</li>
+              <li>Students only see the pure question paper + a <strong>3 Hours 5 Minutes</strong> countdown timer + <strong>Submit Now</strong> (Upload Answer PDF) — zero book references or answers.</li>
+              <li>You can <strong>Reset Student Timer</strong> anytime from here and open uploaded Answer Sheet PDFs directly.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Syllabus & Books Dialog -->
+  <dialog id="syllabus-dialog" class="modal no-print">
+    <div class="modal-head">
+      <h2>Embedded CBSE Class 10 Syllabus &amp; Reference Books</h2>
+      <button id="btn-close-syllabus" class="btn btn-ghost" type="button">Close</button>
+    </div>
+    <div id="syllabus-body" class="modal-body"></div>
+  </dialog>
+
+  <!-- Student Exam Report Dialog -->
+  <dialog id="report-dialog" class="modal no-print" style="max-width:640px;">
+    <div class="modal-head">
+      <h2>Student Test Report</h2>
+      <button id="btn-close-report" class="btn btn-ghost" type="button">Close</button>
+    </div>
+    <div id="report-body" class="modal-body"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

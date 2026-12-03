@@ -1,0 +1,18 @@
+{
+  "name": "CBSE Class 10 Student Exam Portal",
+  "short_name": "CBSE 10 Exam",
+  "description": "CBSE Class 10 Mathematics Standard & Science Mock Test Portal",
+  "start_url": "/student",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

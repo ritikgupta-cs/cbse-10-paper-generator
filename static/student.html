@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Student Exam Portal &ndash; CBSE Class 10</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-badge">STUDENT</div>
+      <div>
+        <h1>Student Examination Portal &ndash; CBSE Class 10</h1>
+        <p>Published Mock Board Tests &bull; 3 Hours 5 Minutes Timer &bull; Answer Sheet PDF Upload</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-install-app" class="btn btn-accent hidden" type="button">Install Student App</button>
+      <button id="btn-refresh-published" class="btn btn-ghost" type="button">Refresh Published Papers</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Candidate Identity Strip -->
+    <section class="student-bar no-print">
+      <div class="candidate-fields">
+        <label>
+          Student Roll No / ID
+          <input id="inp-student-id" type="text" value="STU-01" maxlength="24" />
+        </label>
+        <label>
+          Student Name
+          <input id="inp-student-name" type="text" value="Aarav Sharma" maxlength="50" />
+        </label>
+        <button id="btn-apply-student" class="btn btn-primary" type="button" style="align-self:flex-end;">
+          Load My Tests
+        </button>
+      </div>
+      <div style="font-size:13px;color:#475569;">
+        Only tests <strong>published by your Teacher</strong> appear below. Timer starts as soon as you open a paper.
+      </div>
+    </section>
+
+    <div id="stu-toast" class="toast hidden no-print" role="status"></div>
+
+    <!-- Published Papers List -->
+    <section id="published-list-section" class="no-print">
+      <h2 style="margin:0 0 12px;font-size:17px;">Published Question Papers</h2>
+      <div id="published-grid" class="published-grid">
+        <p class="empty-hint">Waiting for teacher to publish a question paper...</p>
+      </div>
+    </section>
+
+    <!-- Active Exam View -->
+    <section id="exam-area" class="hidden">
+      <div id="exam-sticky-bar" class="exam-sticky-bar no-print">
+        <div>
+          <strong id="exam-title" style="font-size:16px;">Question Paper</strong>
+          <div id="exam-submeta" style="font-size:12px;color:#cbd5e1;">80 Marks &bull; Strictly Exam View</div>
+        </div>
+
+        <div class="timer-box">
+          <span style="font-size:12px;text-transform:uppercase;color:#cbd5e1;">Time Left:</span>
+          <span id="timer-digits" class="timer-digits">03:05:00</span>
+          <span id="stu-status-pill" class="status-pill in_progress">In Progress</span>
+          <span id="stu-strikes-pill" class="strike-pill zero">Strikes: 0</span>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btn-fullscreen" class="btn btn-ghost" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);" type="button">Fullscreen</button>
+          <button id="btn-submit-now" class="btn btn-submit-now" type="button">Submit Now</button>
+          <button id="btn-back-list" class="btn btn-ghost" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);" type="button">All Papers</button>
+        </div>
+      </div>
+
+      <div id="submitted-banner" class="submitted-banner hidden no-print">
+        <div>
+          <strong style="font-size:16px;">Status: Submitted</strong>
+          <div id="submitted-details" style="font-size:13px;margin-top:2px;"></div>
+        </div>
+        <span class="status-pill submitted">Answer Sheet Received</span>
+      </div>
+
+      <div id="expired-banner" class="expired-banner hidden no-print">
+        <strong>Time Over (00:00:00)</strong> &mdash; Your 3 hours 5 minutes timer has ended. Ask your teacher to reset your timer if you need more time to submit.
+      </div>
+
+      <div id="student-paper-container" class="paper-container"></div>
+    </section>
+  </main>
+
+  <!-- Submit Now -> Upload PDF Modal -->
+  <dialog id="upload-dialog" class="modal no-print" style="max-width:520px;">
+    <div class="modal-head">
+      <h2>Submit Answer Sheet (PDF)</h2>
+      <button id="btn-close-upload" class="btn btn-ghost" type="button">Cancel</button>
+    </div>
+    <form id="upload-form" class="modal-body">
+      <p style="margin-top:0;">
+        Upload your scanned or written answer sheet as a <strong>.pdf</strong> file before the timer expires.
+      </p>
+      <div class="upload-drop">
+        <div><strong>Select Answer Sheet PDF</strong></div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">Accepted format: PDF only (max 25 MB)</div>
+        <input id="inp-pdf-file" type="file" accept=".pdf,application/pdf" required />
+        <div id="selected-pdf-info" style="font-size:12.5px;margin-top:8px;color:#0f172a;"></div>
+      </div>
+      <div id="upload-error" style="color:#b91c1c;font-size:13px;font-weight:600;" class="hidden"></div>
+      <div class="modal-actions">
+        <button id="btn-cancel-upload" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="btn-confirm-upload" class="btn btn-primary" type="submit">Upload &amp; Submit Answer Sheet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Proctoring Strike Warning Dialog -->
+  <dialog id="strike-dialog" class="modal no-print" style="max-width:480px;">
+    <div class="modal-head" style="background:#fef2f2;border-bottom-color:#fecaca;">
+      <h2 style="color:#991b1b;">Exam Proctoring Alert &ndash; Strike Recorded</h2>
+    </div>
+    <div class="modal-body">
+      <p id="strike-dialog-msg" style="margin-top:0;font-weight:600;color:#7f1d1d;">
+        You exited fullscreen, switched windows, or pressed Back during an active test.
+      </p>
+      <p style="margin:8px 0;color:#334155;">
+        Total Strikes Recorded: <strong id="strike-dialog-count" style="color:#b91c1c;">1</strong>
+        <br /><span style="font-size:12.5px;color:#64748b;">Your teacher can see your strike count live on the Admin panel.</span>
+      </p>
+      <div class="modal-actions">
+        <button id="btn-reenter-fullscreen" class="btn btn-primary" type="button">Re-enter Fullscreen &amp; Continue Test</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/student.js"></script>
+</body>
+</html>
