@@ -38,7 +38,7 @@ class FreeTunnelManager:
                 "error": self._error,
             }
 
-    def start(self, port: int = 8765, wait_seconds: float = 12.0) -> dict[str, object]:
+    def start(self, port: int = 8765, wait_seconds: float = 25.0) -> dict[str, object]:
         with self._lock:
             if self._proc and self._proc.poll() is None and self._public_url:
                 return self._unlocked_status()
