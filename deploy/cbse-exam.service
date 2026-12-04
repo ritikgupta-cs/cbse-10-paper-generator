@@ -1,0 +1,14 @@
+[Unit]
+Description=CBSE Class 10 Paper Generator & Exam Portal
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/cbse-10-paper-generator
+ExecStart=/usr/bin/python3 /home/ubuntu/cbse-10-paper-generator/app.py --host 0.0.0.0 --port 8765 --no-browser
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

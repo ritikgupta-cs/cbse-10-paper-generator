@@ -510,8 +510,8 @@ class AppHandler(BaseHTTPRequestHandler):
 def main() -> None:
     global SERVER_PORT
     parser = argparse.ArgumentParser(description="CBSE Class 10 Question Paper Generator")
-    parser.add_argument("--host", default="0.0.0.0")
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--host", default=os.environ.get("HOST", "0.0.0.0"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8765")))
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--remote", action="store_true")
     args = parser.parse_args()
