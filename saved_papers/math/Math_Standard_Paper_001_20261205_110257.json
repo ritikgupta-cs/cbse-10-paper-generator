@@ -1,0 +1,886 @@
+{
+  "paper_id": "math_001_20261205_110257",
+  "paper_number": 1,
+  "subject": "math",
+  "subject_name": "Mathematics (Standard)",
+  "subject_code": "041",
+  "class": "X",
+  "session": "CBSE 2025–26 / 2026–27 Pattern",
+  "max_marks": 80,
+  "time_allowed": "3 Hours",
+  "total_questions": 38,
+  "generated_at": "05 Dec 2026, 11:02 AM",
+  "general_instructions": [
+    "This Question Paper has 5 Sections A, B, C, D and E.",
+    "Section A has 20 MCQs (Q1–Q18) and 2 Assertion-Reason based questions (Q19–Q20) carrying 1 mark each.",
+    "Section B has 5 Very Short Answer (VSA) questions (Q21–Q25) carrying 2 marks each.",
+    "Section C has 6 Short Answer (SA) questions (Q26–Q31) carrying 3 marks each.",
+    "Section D has 4 Long Answer (LA) questions (Q32–Q35) carrying 5 marks each.",
+    "Section E has 3 Case-based integrated units of assessment (Q36–Q38) of 4 marks each with sub-parts of 1, 1 and 2 marks respectively.",
+    "All questions are compulsory. However, an internal choice in 2 Qs of 2 marks, 2 Qs of 3 marks, 2 Qs of 5 marks, and in the 2-mark sub-part of Section E has been provided.",
+    "Draw neat figures wherever required. Take π = 22/7 wherever required if not stated."
+  ],
+  "sections": [
+    {
+      "title": "Section A",
+      "subtitle": "Questions 1 to 20 carry 1 mark each (18 MCQs + 2 Assertion-Reason)",
+      "items": [
+        {
+          "qno": 1,
+          "primary": {
+            "id": "M_MCQ_069",
+            "unit": "VI",
+            "chapter": "Surface Areas and Volumes",
+            "source": "RD Sharma",
+            "type": "mcq",
+            "marks": 1,
+            "question": "Two cubes each of volume 64 cm³ are joined end to end. The surface area of the resulting cuboid is:",
+            "options": [
+              "(a) 128 cm²",
+              "(b) 160 cm²",
+              "(c) 192 cm²",
+              "(d) 256 cm²"
+            ],
+            "answer": "(b) 160 cm²",
+            "solution": "Side a = 4 cm. Cuboid dimensions: 8 × 4 × 4 cm. TSA = 2(32 + 16 + 32) = 160 cm²."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 2,
+          "primary": {
+            "id": "M_MCQ_027",
+            "unit": "II",
+            "chapter": "Arithmetic Progressions",
+            "source": "RD Sharma",
+            "type": "mcq",
+            "marks": 1,
+            "question": "If the common difference of an AP is 5, then what is a₁₈ − a₁₃?",
+            "options": [
+              "(a) 5",
+              "(b) 20",
+              "(c) 25",
+              "(d) 30"
+            ],
+            "answer": "(c) 25",
+            "solution": "a₁₈ − a₁₃ = (18 − 13)d = 5 × 5 = 25."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 3,
+          "primary": {
+            "id": "M_MCQ_060",
+            "unit": "V",
+            "chapter": "Some Applications of Trigonometry",
+            "source": "RS Aggarwal",
+            "type": "mcq",
+            "marks": 1,
+            "question": "An observer 1.5 m tall is 28.5 m away from a chimney. The angle of elevation of the top of the chimney from her eyes is 45°. The height of the chimney is:",
+            "options": [
+              "(a) 28.5 m",
+              "(b) 30 m",
+              "(c) 27 m",
+              "(d) 31.5 m"
+            ],
+            "answer": "(b) 30 m",
+            "solution": "h − 1.5 = 28.5 × tan 45° = 28.5 ⇒ h = 30 m."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 4,
+          "primary": {
+            "id": "M_MCQ_080",
+            "unit": "VII",
+            "chapter": "Probability",
+            "source": "NCERT Exemplar",
+            "type": "mcq",
+            "marks": 1,
+            "question": "Which of the following cannot be the probability of an event?",
+            "options": [
+              "(a) 1/3",
+              "(b) 0.1",
+              "(c) 3%",
+              "(d) 17/16"
+            ],
+            "answer": "(d) 17/16",
+            "solution": "Probability of an event always satisfies 0 ≤ P(E) ≤ 1, and 17/16 > 1."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 5,
+          "primary": {
+            "id": "M_MCQ_010",
+            "unit": "II",
+            "chapter": "Polynomials",
+            "source": "CBSE PYQ",
+            "type": "mcq",
+            "marks": 1,
+            "question": "If α and β are the zeroes of the polynomial x² − 5x + 6, then the value of (1/α + 1/β) is:",
+            "options": [
+              "(a) 5/6",
+              "(b) −5/6",
+              "(c) 6/5",
+              "(d) −6/5"
+            ],
+            "answer": "(a) 5/6",
+            "solution": "1/α + 1/β = (α + β)/(αβ) = 5/6."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 6,
+          "primary": {
+            "id": "M_MCQ_035",
+            "unit": "III",
+            "chapter": "Coordinate Geometry",
+            "source": "RS Aggarwal",
+            "type": "mcq",
+            "marks": 1,
+            "question": "The coordinates of the point P on the x-axis which is equidistant from A(−1, 0) and B(5, 0) are:",
+            "options": [
+              "(a) (2, 0)",
+              "(b) (0, 2)",
+              "(c) (3, 0)",
+              "(d) (2, 2)"
+            ],
+            "answer": "(a) (2, 0)",
+            "solution": "Midpoint of (−1, 0) and (5, 0) is ((−1+5)/2, 0) = (2, 0)."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 7,
+          "primary": {
+            "id": "M_MCQ_075",
+            "unit": "VII",
+            "chapter": "Statistics",
+            "source": "RD Sharma",
+            "type": "mcq",
+            "marks": 1,
+            "question": "If the mean of first n natural numbers is 3n/5, then the value of n is:",
+            "options": [
+              "(a) 3",
+              "(b) 4",
+              "(c) 5",
+              "(d) 6"
+            ],
+            "answer": "(c) 5",
+            "solution": "(n + 1)/2 = 3n/5 ⇒ 5n + 5 = 6n ⇒ n = 5."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 8,
+          "primary": {
+            "id": "M_MCQ_089",
+            "unit": "V",
+            "chapter": "Introduction to Trigonometry",
+            "source": "CBSE PYQ",
+            "type": "mcq",
+            "marks": 1,
+            "question": "If tan θ = a/b, then (a sin θ − b cos θ)/(a sin θ + b cos θ) equals:",
+            "options": [
+              "(a) (a² − b²)/(a² + b²)",
+              "(b) (a² + b²)/(a² − b²)",
+              "(c) a²/(a² + b²)",
+              "(d) b²/(a² + b²)"
+            ],
+            "answer": "(a) (a² − b²)/(a² + b²)",
+            "solution": "Divide numerator & denominator by cos θ: (a tan θ − b)/(a tan θ + b) = (a²/b − b)/(a²/b + b) = (a² − b²)/(a² + b²)."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 9,
+          "primary": {
+            "id": "M_MCQ_019",
+            "unit": "II",
+            "chapter": "Pair of Linear Equations in Two Variables",
+            "source": "Educart",
+            "type": "mcq",
+            "marks": 1,
+            "question": "If 217x + 131y = 913 and 131x + 217y = 827, then x + y is:",
+            "options": [
+              "(a) 5",
+              "(b) 6",
+              "(c) 7",
+              "(d) 8"
+            ],
+            "answer": "(a) 5",
+            "solution": "Adding both equations: 348(x + y) = 1740 ⇒ x + y = 5."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 10,
+          "primary": {
+            "id": "M_MCQ_005",
+            "unit": "I",
+            "chapter": "Real Numbers",
+            "source": "Oswaal",
+            "type": "mcq",
+            "marks": 1,
+            "question": "For any natural number n, 6ⁿ − 5ⁿ always ends with the digit:",
+            "options": [
+              "(a) 1",
+              "(b) 3",
+              "(c) 5",
+              "(d) 7"
+            ],
+            "answer": "(a) 1",
+            "solution": "6ⁿ always ends in 6 and 5ⁿ always ends in 5, so 6ⁿ − 5ⁿ ends in 6 − 5 = 1."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 11,
+          "primary": {
+            "id": "M_MCQ_022",
+            "unit": "II",
+            "chapter": "Quadratic Equations",
+            "source": "CBSE PYQ",
+            "type": "mcq",
+            "marks": 1,
+            "question": "The discriminant of the quadratic equation 3√3 x² + 10x + √3 = 0 is:",
+            "options": [
+              "(a) 8",
+              "(b) 64",
+              "(c) −64",
+              "(d) 100"
+            ],
+            "answer": "(b) 64",
+            "solution": "D = 10² − 4(3√3)(√3) = 100 − 36 = 64."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 12,
+          "primary": {
+            "id": "M_MCQ_042",
+            "unit": "IV",
+            "chapter": "Triangles",
+            "source": "Oswaal",
+            "type": "mcq",
+            "marks": 1,
+            "question": "In ΔABC, D and E are points on sides AB and AC such that DE ∥ BC. If AD/DB = 3/5 and AC = 5.6 cm, then AE is:",
+            "options": [
+              "(a) 2.1 cm",
+              "(b) 3.5 cm",
+              "(c) 1.8 cm",
+              "(d) 2.4 cm"
+            ],
+            "answer": "(a) 2.1 cm",
+            "solution": "AD/AB = 3/(3+5) = 3/8 = AE/5.6 ⇒ AE = 2.1 cm."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 13,
+          "primary": {
+            "id": "M_MCQ_063",
+            "unit": "VI",
+            "chapter": "Areas Related to Circles",
+            "source": "RD Sharma",
+            "type": "mcq",
+            "marks": 1,
+            "question": "Area of a sector of angle p (in degrees) of a circle with radius R is:",
+            "options": [
+              "(a) (p/180) × 2πR",
+              "(b) (p/180) × πR²",
+              "(c) (p/360) × 2πR",
+              "(d) (p/720) × 2πR²"
+            ],
+            "answer": "(d) (p/720) × 2πR²",
+            "solution": "(p/360) × πR² = (p/720) × 2πR²."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 14,
+          "primary": {
+            "id": "M_MCQ_046",
+            "unit": "IV",
+            "chapter": "Circles",
+            "source": "CBSE PYQ",
+            "type": "mcq",
+            "marks": 1,
+            "question": "If tangents PA and PB from a point P to a circle with centre O are inclined to each other at angle of 80°, then ∠POA is equal to:",
+            "options": [
+              "(a) 50°",
+              "(b) 60°",
+              "(c) 70°",
+              "(d) 80°"
+            ],
+            "answer": "(a) 50°",
+            "solution": "∠AOB = 180° − 80° = 100°. Since OP bisects ∠AOB, ∠POA = 50°."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 15,
+          "primary": {
+            "id": "M_MCQ_034",
+            "unit": "III",
+            "chapter": "Coordinate Geometry",
+            "source": "CBSE PYQ",
+            "type": "mcq",
+            "marks": 1,
+            "question": "If the distance between the points (4, p) and (1, 0) is 5, then the value of p is:",
+            "options": [
+              "(a) 4 only",
+              "(b) ±4",
+              "(c) −4 only",
+              "(d) 0"
+            ],
+            "answer": "(b) ±4",
+            "solution": "(4 − 1)² + p² = 25 ⇒ p² = 16 ⇒ p = ±4."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 16,
+          "primary": {
+            "id": "M_MCQ_072",
+            "unit": "VI",
+            "chapter": "Surface Areas and Volumes",
+            "source": "Oswaal",
+            "type": "mcq",
+            "marks": 1,
+            "question": "The curved surface area of a right circular cone of height 15 cm and base diameter 16 cm is:",
+            "options": [
+              "(a) 60π cm²",
+              "(b) 68π cm²",
+              "(c) 120π cm²",
+              "(d) 136π cm²"
+            ],
+            "answer": "(d) 136π cm²",
+            "solution": "r = 8, h = 15 ⇒ l = √(64 + 225) = 17 cm. CSA = πrl = 136π cm²."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 17,
+          "primary": {
+            "id": "M_MCQ_051",
+            "unit": "V",
+            "chapter": "Introduction to Trigonometry",
+            "source": "RD Sharma",
+            "type": "mcq",
+            "marks": 1,
+            "question": "The value of 9 sec²A − 9 tan²A is:",
+            "options": [
+              "(a) 1",
+              "(b) 9",
+              "(c) 8",
+              "(d) 0"
+            ],
+            "answer": "(b) 9",
+            "solution": "9(sec²A − tan²A) = 9(1) = 9."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 18,
+          "primary": {
+            "id": "M_MCQ_024",
+            "unit": "II",
+            "chapter": "Quadratic Equations",
+            "source": "Oswaal",
+            "type": "mcq",
+            "marks": 1,
+            "question": "The quadratic equation 2x² − √5 x + 1 = 0 has:",
+            "options": [
+              "(a) two distinct real roots",
+              "(b) two equal real roots",
+              "(c) no real roots",
+              "(d) more than 2 real roots"
+            ],
+            "answer": "(c) no real roots",
+            "solution": "D = (−√5)² − 4(2)(1) = 5 − 8 = −3 < 0, hence no real roots."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 19,
+          "primary": {
+            "id": "M_AR_001",
+            "unit": "I",
+            "chapter": "Real Numbers",
+            "source": "Oswaal",
+            "type": "ar",
+            "marks": 1,
+            "assertion": "The HCF of two numbers is 5 and their product is 150. Then their LCM is 30.",
+            "reason": "For any two positive integers a and b, HCF(a, b) × LCM(a, b) = a × b.",
+            "answer": "(a) Both A and R are true and R is the correct explanation of A.",
+            "solution": "LCM = 150 / 5 = 30 using HCF × LCM = a × b."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 20,
+          "primary": {
+            "id": "M_AR_008",
+            "unit": "IV",
+            "chapter": "Circles",
+            "source": "CBSE PYQ",
+            "type": "ar",
+            "marks": 1,
+            "assertion": "If length of a tangent from an external point to a circle is 8 cm and radius is 6 cm, the distance from centre to external point is 10 cm.",
+            "reason": "A tangent to a circle is perpendicular to the radius through the point of contact.",
+            "answer": "(a) Both A and R are true and R is the correct explanation of A.",
+            "solution": "By Pythagoras theorem, OP = √(8² + 6²) = 10 cm."
+          },
+          "or_choice": null
+        }
+      ]
+    },
+    {
+      "title": "Section B",
+      "subtitle": "Questions 21 to 25 carry 2 marks each (Very Short Answer)",
+      "items": [
+        {
+          "qno": 21,
+          "primary": {
+            "id": "M_2M_004",
+            "unit": "II",
+            "chapter": "Polynomials",
+            "source": "NCERT Exemplar",
+            "type": "vsa",
+            "marks": 2,
+            "question": "Find a quadratic polynomial, the sum and product of whose zeroes are √2 and −3/2 respectively. Also find its zeroes.",
+            "answer": "Polynomial: k[x² − √2 x − 3/2] ⇒ 2x² − 2√2 x − 3. Splitting middle term: 2x² − 3√2 x + √2 x − 3 = (√2 x − 3)(√2 x + 1) ⇒ zeroes are 3/√2 and −1/√2."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 22,
+          "primary": {
+            "id": "M_2M_028",
+            "unit": "VI",
+            "chapter": "Areas Related to Circles",
+            "source": "RS Aggarwal",
+            "type": "vsa",
+            "marks": 2,
+            "question": "A chord of a circle of radius 10 cm subtends a right angle at the centre. Find the area of the corresponding minor segment. (Use π = 3.14)",
+            "answer": "Area of sector = (90/360) × 3.14 × 100 = 78.5 cm². Area of triangle = ½ × 10 × 10 = 50 cm². Area of minor segment = 78.5 − 50 = 28.5 cm²."
+          },
+          "or_choice": {
+            "id": "M_2M_033",
+            "unit": "VII",
+            "chapter": "Probability",
+            "source": "NCERT",
+            "type": "vsa",
+            "marks": 2,
+            "question": "A box contains 5 red marbles, 8 white marbles and 4 green marbles. One marble is taken out of the box at random. What is the probability that the marble taken out will be (i) red, (ii) not green?",
+            "answer": "Total = 17. (i) P(red) = 5/17. (ii) P(not green) = 1 − 4/17 = 13/17."
+          }
+        },
+        {
+          "qno": 23,
+          "primary": {
+            "id": "M_2M_020",
+            "unit": "IV",
+            "chapter": "Circles",
+            "source": "RD Sharma",
+            "type": "vsa",
+            "marks": 2,
+            "question": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+            "answer": "Radius of smaller circle (3 cm) is perpendicular bisector of chord AB. Half-chord = √(5² − 3²) = 4 cm. Length of chord AB = 2 × 4 = 8 cm."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 24,
+          "primary": {
+            "id": "M_2M_030",
+            "unit": "VI",
+            "chapter": "Surface Areas and Volumes",
+            "source": "Educart",
+            "type": "vsa",
+            "marks": 2,
+            "question": "The curved surface area of a right circular cylinder of height 14 cm is 88 cm². Find the diameter of the base of the cylinder.",
+            "answer": "2πrh = 88 ⇒ πdh = 88 ⇒ (22/7) × d × 14 = 88 ⇒ 44d = 88 ⇒ d = 2 cm."
+          },
+          "or_choice": {
+            "id": "M_2M_016",
+            "unit": "IV",
+            "chapter": "Triangles",
+            "source": "NCERT",
+            "type": "vsa",
+            "marks": 2,
+            "question": "E and F are points on the sides PQ and PR respectively of a ΔPQR. If PE = 3.9 cm, EQ = 3 cm, PF = 3.6 cm and FR = 2.4 cm, state whether EF ∥ QR.",
+            "answer": "PE/EQ = 3.9/3 = 1.3; PF/FR = 3.6/2.4 = 1.5. Since PE/EQ ≠ PF/FR, by converse of BPT, EF is not parallel to QR."
+          }
+        },
+        {
+          "qno": 25,
+          "primary": {
+            "id": "M_2M_003",
+            "unit": "I",
+            "chapter": "Real Numbers",
+            "source": "CBSE PYQ",
+            "type": "vsa",
+            "marks": 2,
+            "question": "Find the largest positive integer that will divide 398, 436 and 542 leaving remainders 7, 11 and 15 respectively.",
+            "answer": "Required number = HCF(398−7, 436−11, 542−15) = HCF(391, 425, 527). 391 = 17 × 23; 425 = 5² × 17; 527 = 17 × 31. Hence HCF = 17."
+          },
+          "or_choice": null
+        }
+      ]
+    },
+    {
+      "title": "Section C",
+      "subtitle": "Questions 26 to 31 carry 3 marks each (Short Answer)",
+      "items": [
+        {
+          "qno": 26,
+          "primary": {
+            "id": "M_3M_036",
+            "unit": "VII",
+            "chapter": "Statistics",
+            "source": "CBSE PYQ",
+            "type": "sa",
+            "marks": 3,
+            "question": "Find the mode of the following grouped data: Class 0–20 (10), 20–40 (35), 40–60 (52), 60–80 (61), 80–100 (38), 100–120 (29).",
+            "answer": "Modal class = 60–80 (l = 60, h = 20, f₁ = 61, f₀ = 52, f₂ = 38). Mode = 60 + [(61−52)/(122−52−38)] × 20 = 60 + (9/32)×20 = 60 + 5.625 = 65.625."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 27,
+          "primary": {
+            "id": "M_3M_012",
+            "unit": "II",
+            "chapter": "Quadratic Equations",
+            "source": "RD Sharma",
+            "type": "sa",
+            "marks": 3,
+            "question": "Solve for x: 1/(x + 4) − 1/(x − 7) = 11/30, x ≠ −4, 7.",
+            "answer": "[(x − 7) − (x + 4)] / [(x + 4)(x − 7)] = 11/30 ⇒ −11 / (x² − 3x − 28) = 11/30 ⇒ x² − 3x − 28 = −30 ⇒ x² − 3x + 2 = 0 ⇒ (x − 1)(x − 2) = 0 ⇒ x = 1, 2."
+          },
+          "or_choice": {
+            "id": "M_3M_002",
+            "unit": "I",
+            "chapter": "Real Numbers",
+            "source": "CBSE PYQ",
+            "type": "sa",
+            "marks": 3,
+            "question": "Given that √3 is irrational, prove that 5 + 2√3 is an irrational number.",
+            "answer": "Suppose 5 + 2√3 = r is rational. Then √3 = (r − 5)/2. Since r is rational, (r − 5)/2 is rational, implying √3 is rational — contradiction. Hence 5 + 2√3 is irrational."
+          }
+        },
+        {
+          "qno": 28,
+          "primary": {
+            "id": "M_3M_018",
+            "unit": "III",
+            "chapter": "Coordinate Geometry",
+            "source": "CBSE PYQ",
+            "type": "sa",
+            "marks": 3,
+            "question": "If Q(0, 1) is equidistant from P(5, −3) and R(x, 6), find the values of x. Also find the distances QR and PR.",
+            "answer": "PQ² = QR² ⇒ 25 + 16 = x² + 25 ⇒ x² = 16 ⇒ x = ±4. For x = 4: QR = √41, PR = √(1² + 9²) = √82. For x = −4: QR = √41, PR = √(9² + 9²) = 9√2."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 29,
+          "primary": {
+            "id": "M_3M_005",
+            "unit": "II",
+            "chapter": "Polynomials",
+            "source": "NCERT",
+            "type": "sa",
+            "marks": 3,
+            "question": "Find the zeroes of the quadratic polynomial 6x² − 3 − 7x and verify the relationship between the zeroes and the coefficients.",
+            "answer": "6x² − 7x − 3 = (3x + 1)(2x − 3) ⇒ zeroes are α = −1/3, β = 3/2. Sum = −1/3 + 3/2 = 7/6 = −b/a; Product = (−1/3)(3/2) = −1/2 = −3/6 = c/a. Verified."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 30,
+          "primary": {
+            "id": "M_3M_009",
+            "unit": "II",
+            "chapter": "Pair of Linear Equations in Two Variables",
+            "source": "RD Sharma",
+            "type": "sa",
+            "marks": 3,
+            "question": "A fraction becomes 1/3 when 1 is subtracted from the numerator and it becomes 1/4 when 8 is added to its denominator. Find the fraction.",
+            "answer": "(x − 1)/y = 1/3 ⇒ 3x − y = 3; x/(y + 8) = 1/4 ⇒ 4x − y = 8. Subtracting: x = 5, y = 12. Fraction is 5/12."
+          },
+          "or_choice": {
+            "id": "M_3M_021",
+            "unit": "IV",
+            "chapter": "Triangles",
+            "source": "RD Sharma",
+            "type": "sa",
+            "marks": 3,
+            "question": "In ΔABC, if AD ⊥ BC and AD² = BD × DC, prove that ∠BAC = 90°.",
+            "answer": "In right triangles ADB and ADC, AB² = AD² + BD² and AC² = AD² + DC². Adding: AB² + AC² = 2AD² + BD² + DC² = 2(BD·DC) + BD² + DC² = (BD + DC)² = BC². By converse of Pythagoras theorem, ∠BAC = 90°."
+          }
+        },
+        {
+          "qno": 31,
+          "primary": {
+            "id": "M_3M_024",
+            "unit": "IV",
+            "chapter": "Circles",
+            "source": "CBSE PYQ",
+            "type": "sa",
+            "marks": 3,
+            "question": "Prove that a parallelogram circumscribing a circle is a rhombus.",
+            "answer": "Let ABCD circumscribe a circle touching at P, Q, R, S. AP = AS, BP = BQ, CR = CQ, DR = DS. Adding: AB + CD = BC + AD. Since ABCD is a parallelogram, AB = CD and BC = AD ⇒ 2AB = 2BC ⇒ AB = BC. Hence all sides are equal (rhombus)."
+          },
+          "or_choice": null
+        }
+      ]
+    },
+    {
+      "title": "Section D",
+      "subtitle": "Questions 32 to 35 carry 5 marks each (Long Answer)",
+      "items": [
+        {
+          "qno": 32,
+          "primary": {
+            "id": "M_5M_019",
+            "unit": "V",
+            "chapter": "Some Applications of Trigonometry",
+            "source": "RD Sharma",
+            "type": "la",
+            "marks": 5,
+            "question": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+            "answer": "Let height = h, speed = v. Distance travelled in 6 s = 6v. Let remaining time = t, distance = vt. tan 60° = h/(vt) ⇒ h = √3 vt. tan 30° = h/(vt + 6v) ⇒ h = v(t+6)/√3. Equating: 3t = t + 6 ⇒ 2t = 6 ⇒ t = 3 seconds."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 33,
+          "primary": {
+            "id": "M_5M_012",
+            "unit": "IV",
+            "chapter": "Circles",
+            "source": "NCERT",
+            "type": "la",
+            "marks": 5,
+            "question": "Prove that the lengths of tangents drawn from an external point to a circle are equal. Use this theorem to prove that if a triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively, find the sides AB and AC.",
+            "answer": "Part 1: Standard RHS congruence ΔOAP ≅ ΔOBP ⇒ PA = PB. Part 2: Let AF = AE = x. Sides are a = 14, b = x+6, c = x+8, s = x+14. Area = r·s = 4(x+14). Heron's Area = √[(x+14)(x)(6)(8)] = √[48x(x+14)]. Equating: 16(x+14)² = 48x(x+14) ⇒ x+14 = 3x ⇒ x = 7. Thus AB = 15 cm, AC = 13 cm."
+          },
+          "or_choice": {
+            "id": "M_5M_022",
+            "unit": "VI",
+            "chapter": "Surface Areas and Volumes",
+            "source": "CBSE PYQ",
+            "type": "la",
+            "marks": 5,
+            "question": "A tent is in the shape of a cylinder surmounted by a conical top. If the height and diameter of the cylindrical part are 2.1 m and 4 m respectively, and the slant height of the top is 2.8 m, find the area of the canvas used for making the tent. Also, find the cost of the canvas of the tent at the rate of ₹500 per m².",
+            "answer": "r = 2 m, h = 2.1 m, l = 2.8 m. Canvas area = 2πrh + πrl = πr(2h + l) = (22/7) × 2 × (4.2 + 2.8) = 44 m². Cost = 44 × 500 = ₹22,000."
+          }
+        },
+        {
+          "qno": 34,
+          "primary": {
+            "id": "M_5M_015",
+            "unit": "V",
+            "chapter": "Introduction to Trigonometry",
+            "source": "NCERT",
+            "type": "la",
+            "marks": 5,
+            "question": "Prove that: (cos A − sin A + 1) / (cos A + sin A − 1) = cosec A + cot A, using the identity cosec²A = 1 + cot²A.",
+            "answer": "Divide numerator and denominator by sin A: (cot A − 1 + cosec A)/(cot A + 1 − cosec A). Replace 1 in numerator with cosec²A − cot²A = (cosec A − cot A)(cosec A + cot A). Factor out (cot A + cosec A) to get [(cot A + cosec A)(1 − cosec A + cot A)] / (cot A + 1 − cosec A) = cosec A + cot A."
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 35,
+          "primary": {
+            "id": "M_5M_025",
+            "unit": "VII",
+            "chapter": "Statistics",
+            "source": "NCERT",
+            "type": "la",
+            "marks": 5,
+            "question": "If the median of the distribution given below is 28.5, find the values of x and y: Class 0–10 (5), 10–20 (x), 20–30 (20), 30–40 (15), 40–50 (y), 50–60 (5); Total frequency = 60.",
+            "answer": "45 + x + y = 60 ⇒ x + y = 15. Median class = 20–30 (l = 20, cf = 5 + x, f = 20, h = 10). 28.5 = 20 + [(30 − 5 − x)/20] × 10 ⇒ 8.5 = (25 − x)/2 ⇒ 25 − x = 17 ⇒ x = 8, y = 7."
+          },
+          "or_choice": {
+            "id": "M_5M_007",
+            "unit": "II",
+            "chapter": "Arithmetic Progressions",
+            "source": "NCERT Exemplar",
+            "type": "la",
+            "marks": 5,
+            "question": "If the sum of the first p terms of an AP is q and the sum of the first q terms is p, then show that the sum of the first (p + q) terms is −(p + q).",
+            "answer": "p/2[2a + (p−1)d] = q and q/2[2a + (q−1)d] = p. Subtracting: a(p−q) + d/2[p(p−1) − q(q−1)] = q − p ⇒ a + d/2(p + q − 1) = −1 ⇒ 2a + (p + q − 1)d = −2. Thus S_{p+q} = (p+q)/2 × (−2) = −(p + q)."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Section E",
+      "subtitle": "Questions 36 to 38 carry 4 marks each (Case Study-Based Questions)",
+      "items": [
+        {
+          "qno": 36,
+          "primary": {
+            "id": "M_CS_003",
+            "unit": "II",
+            "chapter": "Polynomials",
+            "source": "Educart",
+            "type": "case",
+            "marks": 4,
+            "passage": "An asana is a body posture originally used for meditation. The arch of a bridge / yoga posture forms a parabolic curve represented by a quadratic polynomial p(x) = x² − 5x + 6 on the coordinate plane.",
+            "subquestions": [
+              {
+                "label": "(i)",
+                "marks": 1,
+                "text": "What is the shape of the graph of p(x)?",
+                "answer": "Upward-opening parabola (since coefficient of x² is positive)."
+              },
+              {
+                "label": "(ii)",
+                "marks": 1,
+                "text": "Find the zeroes of p(x).",
+                "answer": "x² − 5x + 6 = (x − 2)(x − 3) = 0 ⇒ zeroes are 2 and 3."
+              },
+              {
+                "label": "(iii)",
+                "marks": 2,
+                "text": "If α and β are the zeroes of p(x), find the value of α² + β².",
+                "or_text": "Form a quadratic polynomial whose zeroes are −α and −β.",
+                "answer": "α² + β² = 2² + 3² = 13.",
+                "or_answer": "Zeroes −2 and −3 ⇒ x² + 5x + 6."
+              }
+            ]
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 37,
+          "primary": {
+            "id": "M_CS_016",
+            "unit": "III",
+            "chapter": "Coordinate Geometry",
+            "source": "CBSE PYQ",
+            "type": "case",
+            "marks": 4,
+            "passage": "A student plotted three landmarks on a city grid: Library L(1, 2), School S(4, 6), and Park P(7, 2).",
+            "subquestions": [
+              {
+                "label": "(i)",
+                "marks": 1,
+                "text": "Find the distance between Library L and School S.",
+                "answer": "LS = √((4−1)² + (6−2)²) = √(9 + 16) = 5 units."
+              },
+              {
+                "label": "(ii)",
+                "marks": 1,
+                "text": "Find the distance between School S and Park P.",
+                "answer": "SP = √((7−4)² + (2−6)²) = √(9 + 16) = 5 units."
+              },
+              {
+                "label": "(iii)",
+                "marks": 2,
+                "text": "What type of triangle is ΔLSP? Justify.",
+                "or_text": "Find the coordinates of the midpoint of LP and check if it lies directly below S.",
+                "answer": "LP = 6 units; LS = SP = 5 units ⇒ Isosceles triangle (LS = SP).",
+                "or_answer": "Midpoint of LP = ((1+7)/2, (2+2)/2) = (4, 2). Yes, same x-coordinate 4 as S(4, 6)."
+              }
+            ]
+          },
+          "or_choice": null
+        },
+        {
+          "qno": 38,
+          "primary": {
+            "id": "M_CS_015",
+            "unit": "II",
+            "chapter": "Arithmetic Progressions",
+            "source": "RD Sharma",
+            "type": "case",
+            "marks": 4,
+            "passage": "Saving money is a good habit. A girl saves ₹100 in the first month, ₹150 in the second month, ₹200 in the third month, and continues increasing her monthly savings by ₹50 every month.",
+            "subquestions": [
+              {
+                "label": "(i)",
+                "marks": 1,
+                "text": "Write the AP formed by her monthly savings for the first 4 months.",
+                "answer": "100, 150, 200, 250."
+              },
+              {
+                "label": "(ii)",
+                "marks": 1,
+                "text": "How much will she save in the 12th month?",
+                "answer": "a₁₂ = 100 + 11(50) = ₹650."
+              },
+              {
+                "label": "(iii)",
+                "marks": 2,
+                "text": "Find her total savings at the end of 1 year (12 months).",
+                "or_text": "In which month will her monthly savings become ₹1000?",
+                "answer": "S₁₂ = 6[200 + 550] = 6 × 750 = ₹4,500.",
+                "or_answer": "100 + (n−1)50 = 1000 ⇒ n − 1 = 18 ⇒ 19th month."
+              }
+            ]
+          },
+          "or_choice": null
+        }
+      ]
+    }
+  ],
+  "question_ids": [
+    "M_MCQ_069",
+    "M_MCQ_027",
+    "M_MCQ_060",
+    "M_MCQ_080",
+    "M_MCQ_010",
+    "M_MCQ_035",
+    "M_MCQ_075",
+    "M_MCQ_089",
+    "M_MCQ_019",
+    "M_MCQ_005",
+    "M_MCQ_022",
+    "M_MCQ_042",
+    "M_MCQ_063",
+    "M_MCQ_046",
+    "M_MCQ_034",
+    "M_MCQ_072",
+    "M_MCQ_051",
+    "M_MCQ_024",
+    "M_AR_001",
+    "M_AR_008",
+    "M_2M_004",
+    "M_2M_028",
+    "M_2M_020",
+    "M_2M_030",
+    "M_2M_003",
+    "M_2M_033",
+    "M_2M_016",
+    "M_3M_036",
+    "M_3M_012",
+    "M_3M_018",
+    "M_3M_005",
+    "M_3M_009",
+    "M_3M_024",
+    "M_3M_002",
+    "M_3M_021",
+    "M_5M_019",
+    "M_5M_012",
+    "M_5M_015",
+    "M_5M_025",
+    "M_5M_022",
+    "M_5M_007",
+    "M_CS_003",
+    "M_CS_016",
+    "M_CS_015"
+  ],
+  "recycled_questions_count": 0,
+  "files": {
+    "json_path": "C:\\Users\\ritik\\.gemini\\antigravity\\scratch\\cbse-10-paper-generator\\saved_papers\\math\\Math_Standard_Paper_001_20261205_110257.json",
+    "html_path": "C:\\Users\\ritik\\.gemini\\antigravity\\scratch\\cbse-10-paper-generator\\saved_papers\\math\\Math_Standard_Paper_001_20261205_110257.html",
+    "html_filename": "Math_Standard_Paper_001_20261205_110257.html"
+  }
+}

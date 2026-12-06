@@ -1,0 +1,27 @@
+{
+  "published": {
+    "math_001_20261205_110257": {
+      "paper_id": "math_001_20261205_110257",
+      "is_published": true,
+      "published_at": "05 Dec 2026, 11:03 AM"
+    }
+  },
+  "sessions": {
+    "math_001_20261205_110257__STU-01": {
+      "session_key": "math_001_20261205_110257__STU-01",
+      "paper_id": "math_001_20261205_110257",
+      "student_id": "STU-01",
+      "student_name": "Arjun",
+      "started_at": 1796449156.326045,
+      "started_at_str": "05 Dec 2026, 11:09:16 AM",
+      "duration_seconds": 11100,
+      "status": "expired",
+      "submitted_at": null,
+      "pdf_filename": null,
+      "pdf_url": null,
+      "reset_count": 0,
+      "strikes": 0,
+      "strike_logs": []
+    }
+  }
+}
