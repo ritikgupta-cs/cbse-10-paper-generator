@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from engine.auth import AdminAuth, get_lan_ip
+from engine.cloud_sync import CLOUD_SYNC
 from engine.exam_manager import ExamManager, SUBMISSIONS_DIR, sanitize_paper_for_student
 from engine.paper_generator import PaperGenerator, SAVED_DIR
 from engine.tunnel import FreeTunnelManager
@@ -112,6 +113,7 @@ class AppHandler(BaseHTTPRequestHandler):
         lan_ip = get_lan_ip()
         t_st = TUNNEL.status()
         pub_base = t_st.get("public_url")
+        cloud = CLOUD_SYNC.get_status()
         return {
             "lan_ip": lan_ip,
             "port": SERVER_PORT,
@@ -128,6 +130,8 @@ class AppHandler(BaseHTTPRequestHandler):
             "tunnel_command": f"cloudflared tunnel --url http://127.0.0.1:{SERVER_PORT}",
             "apk_available": APK_OUTPUT_PATH.exists(),
             "apk_download_url": f"http://{lan_ip}:{SERVER_PORT}/download/cbse-student-exam.apk",
+            "is_render": cloud["is_render"],
+            "cloud_sync": cloud,
         }
 
     def _send_apk(self, head_only: bool = False) -> None:
@@ -225,7 +229,9 @@ class AppHandler(BaseHTTPRequestHandler):
         if path == "/api/status":
             if not self._require_admin_api():
                 return
-            self._send_json(GENERATOR.get_status())
+            st = GENERATOR.get_status()
+            st["cloud_sync"] = CLOUD_SYNC.get_status()
+            self._send_json(st)
             return
 
         if path == "/api/papers":
@@ -360,6 +366,21 @@ class AppHandler(BaseHTTPRequestHandler):
                 return
             st = TUNNEL.stop()
             self._send_json({"tunnel": st, "share_info": self._share_info()})
+            return
+
+        if path == "/api/admin/cloud-sync":
+            if not self._require_admin_api():
+                return
+            sync_res = CLOUD_SYNC.sync_down()
+            st = GENERATOR.get_status()
+            st["cloud_sync"] = sync_res
+            self._send_json({
+                "cloud_sync": sync_res,
+                "status": st,
+                "papers": self._enriched_admin_papers(),
+                "sessions": EXAM_MANAGER.list_sessions(),
+                "share_info": self._share_info(),
+            })
             return
 
         if path == "/api/generate":
@@ -516,6 +537,21 @@ def main() -> None:
     parser.add_argument("--remote", action="store_true")
     args = parser.parse_args()
     SERVER_PORT = args.port
+
+    if CLOUD_SYNC.is_enabled():
+        sync_res = CLOUD_SYNC.sync_down()
+        if sync_res.get("last_error"):
+            print(f"WARNING: Cloud sync pull failed: {sync_res['last_error']}")
+        else:
+            print(
+                f"Cloud Persistence Active: {sync_res['repo']} ({sync_res['branch']}) | "
+                f"pulled={sync_res.get('downloaded', 0)}, seeded={sync_res.get('seeded', 0)}"
+            )
+    elif CLOUD_SYNC.is_render_env():
+        print(
+            "WARNING: Running on Render without PERSIST_GITHUB_REPO / PERSIST_GITHUB_TOKEN. "
+            "Free-tier disk resets on sleep/restart!"
+        )
 
     browser_url = f"http://127.0.0.1:{args.port}/admin"
     lan_ip = get_lan_ip()

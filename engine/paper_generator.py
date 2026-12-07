@@ -5,6 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from engine.cloud_sync import CLOUD_SYNC
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
@@ -65,6 +67,7 @@ class PaperGenerator:
 
     def _save_history(self, history: dict[str, Any]) -> None:
         _save_json(HISTORY_FILE, history)
+        CLOUD_SYNC.sync_file(HISTORY_FILE)
 
     def get_status(self) -> dict[str, Any]:
         history = self._load_history()
@@ -234,6 +237,7 @@ class PaperGenerator:
         }
         _save_json(json_path, paper_data)
         html_path.write_text(self.render_printable_html(paper_data), encoding="utf-8")
+        CLOUD_SYNC.sync_files([json_path, html_path])
 
         return paper_data
 

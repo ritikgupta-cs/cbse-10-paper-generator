@@ -672,4 +672,5 @@ body {
 }
 .share-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mini-pill.warn { background: #fef3c7; color: #92400e; }
 

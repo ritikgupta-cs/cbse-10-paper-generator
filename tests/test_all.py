@@ -1,14 +1,18 @@
 import base64
+import hashlib
 import http.cookiejar
 import json
+import os
 import shutil
 import sys
 import threading
 import time
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
-from http.server import ThreadingHTTPServer
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -16,6 +20,7 @@ sys.path.insert(0, str(PROJECT_DIR))
 
 from app import AppHandler
 from engine.auth import CONFIG_FILE
+from engine.cloud_sync import CLOUD_SYNC
 from engine.exam_manager import EXAM_DURATION_SECONDS, EXAM_STATE_FILE, ExamManager, SUBMISSIONS_DIR
 from engine.paper_generator import HISTORY_FILE, PaperGenerator, SAVED_DIR
 
@@ -269,6 +274,140 @@ class TestCBSEPaperGenerator(unittest.TestCase):
         self.assertIn("submitted_at", sessions[0])
         cleared = self._post(self.admin, "/api/admin/reset-strikes", {"paper_id": pid, "student_id": "STU-02"})
         self.assertEqual(cleared["updated_sessions"][0]["strikes"], 0)
+
+    def test_05_cloud_sync_persistence_across_disk_wipe(self) -> None:
+        store_files: dict[str, bytes] = {}
+        store_blobs: dict[str, bytes] = {}
+        store_lock = threading.Lock()
+
+        def blob_sha(raw: bytes) -> str:
+            return hashlib.sha1(f"blob {len(raw)}\0".encode("utf-8") + raw).hexdigest()
+
+        class MockGitHubHandler(BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args) -> None:
+                return
+
+            def _send(self, code: int, body: dict) -> None:
+                data = json.dumps(body).encode("utf-8")
+                self.send_response(code)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def do_GET(self) -> None:
+                path_only = self.path.split("?", 1)[0]
+                with store_lock:
+                    if "/git/trees/" in path_only:
+                        if not store_files:
+                            self._send(404, {"message": "Git Repository is empty."})
+                            return
+                        tree = [
+                            {"path": rel, "type": "blob", "sha": blob_sha(raw)}
+                            for rel, raw in store_files.items()
+                        ]
+                        self._send(200, {"tree": tree, "truncated": False})
+                        return
+                    if "/git/blobs/" in path_only:
+                        sha = path_only.rsplit("/", 1)[-1]
+                        raw = store_blobs.get(sha)
+                        if raw is None:
+                            self._send(404, {"message": "Not Found"})
+                            return
+                        self._send(200, {"sha": sha, "encoding": "base64", "content": base64.b64encode(raw).decode("ascii")})
+                        return
+                    if "/contents/" in path_only:
+                        rel = urllib.parse.unquote(path_only.split("/contents/", 1)[1])
+                        raw = store_files.get(rel)
+                        if raw is None:
+                            self._send(404, {"message": "Not Found"})
+                            return
+                        self._send(200, {"sha": blob_sha(raw), "path": rel})
+                        return
+                self._send(404, {"message": "Unknown route"})
+
+            def do_PUT(self) -> None:
+                length = int(self.headers.get("Content-Length", "0"))
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                path_only = self.path.split("?", 1)[0]
+                rel = urllib.parse.unquote(path_only.split("/contents/", 1)[1])
+                raw = base64.b64decode(payload["content"])
+                with store_lock:
+                    existing = store_files.get(rel)
+                    if existing is not None and payload.get("sha") != blob_sha(existing):
+                        self._send(409, {"message": "SHA mismatch"})
+                        return
+                    sha = blob_sha(raw)
+                    store_files[rel] = raw
+                    store_blobs[sha] = raw
+                    self._send(200 if existing is not None else 201, {"content": {"sha": sha, "path": rel}})
+
+        gh_srv = ThreadingHTTPServer(("127.0.0.1", 0), MockGitHubHandler)
+        gh_port = gh_srv.server_address[1]
+        gh_thread = threading.Thread(target=gh_srv.serve_forever, daemon=True)
+        gh_thread.start()
+
+        old_env = {k: os.environ.get(k) for k in (
+            "PERSIST_GITHUB_REPO", "PERSIST_GITHUB_TOKEN", "PERSIST_GITHUB_API_BASE", "RENDER"
+        )}
+        try:
+            os.environ["PERSIST_GITHUB_REPO"] = "ritikgupta-cs/cbse-10-exam-data"
+            os.environ["PERSIST_GITHUB_TOKEN"] = "mock-pat-token"
+            os.environ["PERSIST_GITHUB_API_BASE"] = f"http://127.0.0.1:{gh_port}"
+            os.environ["RENDER"] = "true"
+            CLOUD_SYNC.reset_cache()
+
+            self._login_admin("2026")
+            sync_init = self._post(self.admin, "/api/admin/cloud-sync", {})
+            self.assertTrue(sync_init["cloud_sync"]["enabled"])
+            self.assertIsNone(sync_init["cloud_sync"]["last_error"])
+
+            # Generate, publish, upload student PDF, and change teacher PIN
+            p = self._post(self.admin, "/api/generate", {"subject": "math"})["paper"]
+            pid = p["paper_id"]
+            self._post(self.admin, "/api/admin/publish", {"paper_id": pid, "publish": True})
+            self._post(self.anon, "/api/student/open", {
+                "paper_id": pid, "student_id": "STU-99", "student_name": "Riya"
+            })
+            sample_pdf = b"%PDF-1.4\n%PersistentTestPDF\n%%EOF\n"
+            sub = self._post(self.anon, "/api/student/submit", {
+                "paper_id": pid,
+                "student_id": "STU-99",
+                "student_name": "Riya",
+                "filename": "riya_sheet.pdf",
+                "file_b64": base64.b64encode(sample_pdf).decode("ascii"),
+            })
+            pdf_url = sub["session"]["pdf_url"]
+            self._post(self.admin, "/api/admin/set-pin", {"pin": "5678"})
+
+            # Simulate Render ephemeral disk wipe & container restart
+            reset_runtime_data()
+            CLOUD_SYNC.reset_cache()
+            self.assertEqual(len(self._get_json(self.anon, "/api/student/papers?student_id=STU-99")["papers"]), 0)
+
+            # On Render startup, sync_down restores everything from GitHub private repo
+            pull = CLOUD_SYNC.sync_down()
+            self.assertIsNone(pull["last_error"])
+            self.assertGreaterEqual(pull["downloaded"], 4)
+
+            # Previously logged-in Admin cookie STILL works, paper & student PDF are intact
+            papers_after = self._get_json(self.admin, "/api/papers")["papers"]
+            self.assertEqual(len(papers_after), 1)
+            self.assertEqual(papers_after[0]["paper_id"], pid)
+            self.assertTrue(papers_after[0]["is_published"])
+            self.assertEqual(self.admin.open(self.base + pdf_url).read(), sample_pdf)
+            share_after = self._get_json(self.admin, "/api/admin/share-info")
+            self.assertEqual(share_after["teacher_pin"], "5678")
+            self.assertEqual(share_after["cloud_sync"]["mode"], "github")
+        finally:
+            CLOUD_SYNC.reset_cache()
+            for k, val in old_env.items():
+                if val is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = val
+            gh_srv.shutdown()
+            gh_srv.server_close()
 
 
 if __name__ == "__main__":

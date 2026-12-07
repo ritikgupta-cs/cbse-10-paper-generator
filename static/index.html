@@ -32,17 +32,19 @@
         <div>
           <strong style="font-size:14.5px;">Remote Access &amp; Student APK Sharing (100% Free)</strong>
           <div style="font-size:12.5px;color:#475569;margin-top:2px;">
-            Same Wi-Fi Link: <code id="lan-student-url">loading...</code>
+            <span id="student-url-label">Same Wi-Fi Link:</span> <code id="lan-student-url">loading...</code>
           </div>
           <div id="remote-url-row" class="hidden" style="font-size:12.5px;color:#065f46;margin-top:4px;">
             <strong>Live Internet URL (Anywhere):</strong>
             Student/APK: <code id="remote-student-url"></code> &bull;
             Teacher Phone: <code id="remote-admin-url"></code>
           </div>
+          <div id="cloud-sync-row" style="font-size:12.5px;color:#475569;margin-top:4px;"></div>
         </div>
       </div>
       <div class="share-actions">
         <button id="btn-tunnel-toggle" class="btn btn-accent" type="button">Start Free Remote Internet Link</button>
+        <button id="btn-cloud-sync" class="btn btn-ghost hidden" type="button">Sync Cloud Now</button>
         <button id="btn-copy-student-link" class="btn btn-primary" type="button">Copy Student Link</button>
         <a id="btn-download-apk" class="btn btn-ghost hidden" href="/download/cbse-student-exam.apk" download>Download Student APK</a>
         <button id="btn-change-pin" class="btn btn-ghost" type="button">Change PIN (<span id="pin-display">2026</span>)</button>

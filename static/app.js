@@ -573,17 +573,32 @@ function renderSyllabusModal() {
 function renderShareInfo(info) {
   state.shareInfo = info;
   const urlEl = document.getElementById("lan-student-url");
+  const urlLabelEl = document.getElementById("student-url-label");
   const pinEl = document.getElementById("pin-display");
   const apkBtn = document.getElementById("btn-download-apk");
   const remoteRow = document.getElementById("remote-url-row");
   const remoteStu = document.getElementById("remote-student-url");
   const remoteAdm = document.getElementById("remote-admin-url");
   const tunnelBtn = document.getElementById("btn-tunnel-toggle");
+  const syncRow = document.getElementById("cloud-sync-row");
+  const syncBtn = document.getElementById("btn-cloud-sync");
 
-  if (urlEl) urlEl.textContent = info.lan_student_url;
+  const isLocalHost =
+    window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+  const isCloudHost = Boolean(info.is_render) || !isLocalHost;
+
+  if (urlLabelEl) {
+    urlLabelEl.textContent = isCloudHost ? "Live Student Link:" : "Same Wi-Fi Link:";
+  }
+  if (urlEl) {
+    urlEl.textContent = isCloudHost ? `${window.location.origin}/student` : info.lan_student_url;
+  }
   if (pinEl) pinEl.textContent = info.teacher_pin;
   if (apkBtn) {
     apkBtn.classList.toggle("hidden", !info.apk_available);
+  }
+  if (tunnelBtn) {
+    tunnelBtn.classList.toggle("hidden", Boolean(info.is_render));
   }
   if (info.remote_student_url) {
     if (remoteRow) remoteRow.classList.remove("hidden");
@@ -593,6 +608,23 @@ function renderShareInfo(info) {
   } else {
     if (remoteRow) remoteRow.classList.add("hidden");
     if (tunnelBtn) tunnelBtn.textContent = "Start Free Remote Internet Link";
+  }
+
+  const cloud = info.cloud_sync;
+  if (syncBtn) {
+    syncBtn.classList.toggle("hidden", !(cloud && cloud.enabled));
+  }
+  if (syncRow && cloud) {
+    if (cloud.enabled && !cloud.last_error) {
+      const ts = cloud.last_sync_at ? ` &bull; Last sync: ${esc(cloud.last_sync_at)}` : "";
+      syncRow.innerHTML = `<span class="mini-pill pub">Cloud Sync Active</span> Permanent GitHub storage (<code>${esc(cloud.repo)}</code>) &bull; ${cloud.synced_files_count} files synced${ts}`;
+    } else if (cloud.enabled && cloud.last_error) {
+      syncRow.innerHTML = `<span class="mini-pill warn">Cloud Sync Error</span> ${esc(cloud.last_error)}`;
+    } else if (cloud.is_render) {
+      syncRow.innerHTML = `<span class="mini-pill warn">Temporary Render Disk</span> Uploads reset when Render sleeps! Set <code>PERSIST_GITHUB_REPO</code> &amp; <code>PERSIST_GITHUB_TOKEN</code> in Render Environment Variables to fix permanently.`;
+    } else {
+      syncRow.innerHTML = `<span class="mini-pill draft">Local Disk Storage</span> Saved directly on this PC.`;
+    }
   }
 }
 
@@ -635,7 +667,14 @@ async function init() {
   });
 
   document.getElementById("btn-copy-student-link").addEventListener("click", async () => {
-    const link = state.shareInfo?.remote_student_url || state.shareInfo?.lan_student_url || `${window.location.origin}/student`;
+    const isLocalHost =
+      window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+    const link =
+      state.shareInfo?.remote_student_url ||
+      (!isLocalHost || state.shareInfo?.is_render
+        ? `${window.location.origin}/student`
+        : state.shareInfo?.lan_student_url) ||
+      `${window.location.origin}/student`;
     try {
       await navigator.clipboard.writeText(link);
       showToast(`Copied Student Link: ${link}`);
@@ -643,6 +682,33 @@ async function init() {
       prompt("Copy this Student Exam Link:", link);
     }
   });
+
+  const syncBtn = document.getElementById("btn-cloud-sync");
+  if (syncBtn) {
+    syncBtn.addEventListener("click", async () => {
+      syncBtn.disabled = true;
+      syncBtn.textContent = "Syncing...";
+      try {
+        const res = await apiJson("/api/admin/cloud-sync", { method: "POST" });
+        renderStats(res.status);
+        renderShareInfo(res.share_info);
+        state.papers = res.papers;
+        state.sessions = res.sessions;
+        renderSavedList();
+        renderSessionsTable();
+        showToast(
+          res.cloud_sync?.last_error
+            ? `Cloud sync warning: ${res.cloud_sync.last_error}`
+            : `Cloud sync complete (${res.cloud_sync?.synced_files_count || 0} files synced).`
+        );
+      } catch (err) {
+        showToast(`Cloud sync error: ${err.message}`);
+      } finally {
+        syncBtn.disabled = false;
+        syncBtn.textContent = "Sync Cloud Now";
+      }
+    });
+  }
 
   document.getElementById("btn-change-pin").addEventListener("click", async () => {
     const newPin = prompt("Enter new Teacher Access PIN (4–20 characters):", state.shareInfo?.teacher_pin || "2026");

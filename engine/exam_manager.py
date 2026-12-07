@@ -6,6 +6,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from engine.cloud_sync import CLOUD_SYNC
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
@@ -107,6 +109,7 @@ class ExamManager:
 
     def _save_state(self, state: dict[str, Any]) -> None:
         _save_json(EXAM_STATE_FILE, state)
+        CLOUD_SYNC.sync_file(EXAM_STATE_FILE)
 
     def is_published(self, paper_id: str) -> bool:
         state = self._load_state()
@@ -440,6 +443,7 @@ class ExamManager:
         dest_name = f"{clean_sid}_{ts}_{safe_orig}"
         dest_path = dest_dir / dest_name
         dest_path.write_bytes(raw_bytes)
+        CLOUD_SYNC.sync_file(dest_path)
 
         sess["student_name"] = (student_name or sess.get("student_name") or "Candidate").strip()[:60]
         sess["status"] = "submitted"
